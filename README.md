@@ -6,9 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Harness](https://img.shields.io/badge/harness-Codex%20%7C%20Claude%20%7C%20Proma%20%7C%20any-blue)](#)
-[![Skill Version](https://img.shields.io/badge/version-3.5.0-green)](#)
-
-**浏览器统一要求**：网页搜索、原帖/评论核验、登录和授权必须使用 **Ego Browser（ego lite）**；先加载 `ego-browser` Skill，缺失时按正式管理入口/已核实官方来源安装，再运行 `ego-browser skill` 阅读当前指南。不打开默认 Chrome，也不让子 Agent 或第三方后端间接启动它。Skill、运行时与站点登录态分别核验；受权限/策略限制时停止，不绕过。API/CLI 搜索渠道的分工不变，详见 [浏览器规则](SKILL.md#浏览器统一规则必须使用-ego-browser)。
+[![Skill Version](https://img.shields.io/badge/version-4.0.0-green)](#)
 
 ## 为什么需要它？
 
