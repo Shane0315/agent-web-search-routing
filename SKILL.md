@@ -598,3 +598,12 @@ museoncli research +social-media-search --platform xhs --intent keyword-search \
 | AnySearch 后端校验失败 | 漏传 `(required)` 参数 | 先 `get_sub_domains` 看必填项；不适用也要传空值（`cn_code=`） |
 | AnySearch 小红书搜不到 | **不支持小红书**，静默降级为通用搜索 | 改用 Museon；不要把降级结果当成口碑证据 |
 | AnySearch 返回极长刷爆上下文 | 垂直/社交模式本身很重 | 降 `--max_results`；批量查询改走子 Agent 消化后回传摘要 |
+
+## 按需安装与依赖确认（v4.1）
+
+安装入口只负责安装 `web-search-routing` 主 Skill，不预装任何依赖。主 Skill 被实际调用后，按本次任务的路由结果检查依赖：
+
+- 需要浏览器核验时，必须同时确认 `ego-browser` Skill 与 Ego Lite 浏览器应用；缺任一项都先向用户说明并询问是否继续安装。
+- 需要 W3 社交发现时才询问是否安装 Museon；需要原帖/评论核验时才询问是否安装 Agent Reach。
+- 用户拒绝安装时，继续使用当前可用的普通搜索或 WebFetch，并明确说明无法完成哪些浏览器、社交发现或评论级核验；不得把降级结果包装成完整核验。
+- 已安装且可用的依赖跳过，不预装未命中的依赖。
